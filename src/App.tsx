@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowUpRight, ChevronDown, Mail, Menu, MessageCircle, X } from 'lucide-react';
+import { ChevronDown, Menu, X } from 'lucide-react';
 import BlurText from './components/BlurText/BlurText';
+import { Icons8Icon } from './components/Icons8Icon';
 import { EXPERIENCES, FAQS, PROPERTY, RATES, STAGE_CHAPTERS } from './data/madiGiri';
 
 type SeasonKey = 'manta' | 'peak';
@@ -14,6 +15,7 @@ export default function App() {
   const [board, setBoard] = useState<BoardKey>('bb');
   const [nights, setNights] = useState<number>(5);
   const [transfer, setTransfer] = useState<TransferKey>('drv');
+  const [scrollProgress, setScrollProgress] = useState<number>(0);
 
   useEffect(() => {
     document.documentElement.classList.add('reveal-armed');
@@ -21,6 +23,8 @@ export default function App() {
 
     const revealInView = () => {
       const vh = window.innerHeight || 900;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+      setScrollProgress(Math.min(1, Math.max(0, window.scrollY / maxScroll)));
       nodes.forEach((node) => {
         if (node.getBoundingClientRect().top < vh * 0.96) {
           node.setAttribute('data-visible', 'true');
@@ -80,6 +84,11 @@ export default function App() {
 
   return (
     <div className="min-h-[100svh] bg-[var(--bg)] text-[var(--ink)]">
+      <div
+        aria-hidden="true"
+        className="scroll-progress"
+        style={{ transform: `scaleX(${scrollProgress})` }}
+      />
       {/* SPLIT STAGE: Sticky left 46% photographic stage + right 54% calm editorial column */}
       <div className="lg:grid lg:grid-cols-12">
         {/* Sticky Left Photographic Stage */}
@@ -104,14 +113,14 @@ export default function App() {
             style={{ backgroundColor: 'rgba(17, 17, 17, 0.72)' }}
           >
             <p className="m-0 text-sm text-white">{activeChapter.caption}</p>
-            <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Switch stage photo">
+            <div className="mt-4 flex flex-wrap gap-1.5" role="group" aria-label="Switch stage photo">
               {STAGE_CHAPTERS.map((chap) => (
                 <button
                   key={chap.id}
                   type="button"
                   onClick={() => setChapterId(chap.id)}
                   aria-pressed={chap.id === activeChapter.id}
-                  className={`px-3 py-1.5 text-sm font-semibold transition-colors ${
+                  className={`whitespace-nowrap px-2.5 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
                     chap.id === activeChapter.id
                       ? 'bg-[var(--accent)] text-white'
                       : 'bg-white/20 text-white hover:bg-white/30'
@@ -143,6 +152,7 @@ export default function App() {
                 Arrival
               </a>
               <a href={whatsappHref} target="_blank" rel="noreferrer" className="btn-primary min-h-[42px] px-4 text-sm">
+                <Icons8Icon name="calendar" color="ffffff" size={16} />
                 Book Direct
               </a>
             </nav>
@@ -209,15 +219,16 @@ export default function App() {
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <a href="#planner" className="btn-primary">
+                  <Icons8Icon name="calendar" color="ffffff" size={18} />
                   Estimate Direct Stay
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <a
                   href={whatsappHref}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex min-h-[50px] items-center bg-[var(--surface)] px-5 text-base font-semibold text-[var(--ink)]"
+                  className="inline-flex min-h-[50px] items-center gap-2 bg-[var(--surface)] px-5 text-base font-semibold text-[var(--ink)]"
                 >
+                  <Icons8Icon name="whatsapp" color="1a4be0" size={18} />
                   WhatsApp Martin
                 </a>
               </div>
@@ -299,6 +310,7 @@ export default function App() {
                       data-active={season === 'manta'}
                       onClick={() => setSeason('manta')}
                     >
+                      <Icons8Icon name="fish" color={season === 'manta' ? 'ffffff' : '1a4be0'} size={16} />
                       Manta Season (May – Nov)
                     </button>
                     <button
@@ -307,6 +319,7 @@ export default function App() {
                       data-active={season === 'peak'}
                       onClick={() => setSeason('peak')}
                     >
+                      <Icons8Icon name="sun" color={season === 'peak' ? 'ffffff' : '1a4be0'} size={16} />
                       Dry Sunshine (Dec – Apr)
                     </button>
                   </div>
@@ -372,15 +385,16 @@ export default function App() {
                   <div className="flex flex-wrap items-center gap-2 bg-white p-3">
                     <button
                       type="button"
-                      className="btn-chip flex-1 text-sm"
+                      className="btn-chip flex-1 whitespace-nowrap px-3 text-sm"
                       data-active={transfer === 'drv'}
                       onClick={() => setTransfer('drv')}
                     >
+                      <Icons8Icon name="airplane" color={transfer === 'drv' ? 'ffffff' : '1a4be0'} size={15} />
                       Flight (DRV)
                     </button>
                     <button
                       type="button"
-                      className="btn-chip flex-1 text-sm"
+                      className="btn-chip flex-1 whitespace-nowrap px-3 text-sm"
                       data-active={transfer === 'speedboat'}
                       onClick={() => setTransfer('speedboat')}
                     >
@@ -405,14 +419,14 @@ export default function App() {
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <a href={whatsappHref} target="_blank" rel="noreferrer" className="btn-primary w-full">
-                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    <Icons8Icon name="whatsapp" color="ffffff" size={18} />
                     Send on WhatsApp
                   </a>
                   <a
                     href={mailtoHref}
                     className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 bg-white px-5 text-base font-semibold text-[var(--ink)] active:scale-95"
                   >
-                    <Mail className="h-4 w-4" aria-hidden="true" />
+                    <Icons8Icon name="mail" color="111111" size={18} />
                     Email Madi Giri
                   </a>
                 </div>
@@ -535,7 +549,7 @@ export default function App() {
             width={1600}
             height={720}
             loading="lazy"
-            className="aspect-[16/9] w-full object-cover md:col-span-7"
+            className="aspect-[16/9] w-full object-cover md:col-span-7 md:aspect-auto md:h-[380px]"
           />
           <img
             src="/images/restaurant-evening-130d9d.jpg"
@@ -543,7 +557,7 @@ export default function App() {
             width={1024}
             height={768}
             loading="lazy"
-            className="aspect-[4/3] w-full object-cover md:col-span-5"
+            className="aspect-[4/3] w-full object-cover md:col-span-5 md:aspect-auto md:h-[380px]"
           />
         </div>
       </section>
@@ -555,26 +569,37 @@ export default function App() {
             <p className="display-face m-0 text-white" style={{ fontSize: 'var(--step-head)' }}>
               Madi Giri Guest House
             </p>
-            <p className="mt-4 mb-0 max-w-[48ch] text-base text-[var(--dark-muted)]">
-              {PROPERTY.address} · {PROPERTY.landmark}
+            <p className="mt-4 mb-0 flex items-start gap-2.5 max-w-[48ch] text-base text-[var(--dark-muted)]">
+              <Icons8Icon name="location" color="b8cbff" size={16} className="mt-1" />
+              <span>
+                {PROPERTY.address}
+                <br />
+                {PROPERTY.landmark}
+              </span>
             </p>
           </div>
           <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
             <a href={whatsappHref} target="_blank" rel="noreferrer" className="btn-primary">
+              <Icons8Icon name="whatsapp" color="ffffff" size={18} />
               WhatsApp {PROPERTY.whatsappDisplay}
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
             <a
               href={mailtoHref}
-              className="inline-flex min-h-[50px] items-center bg-[var(--dark-surface)] px-5 text-base font-semibold text-white"
+              className="inline-flex min-h-[50px] items-center gap-2 bg-[var(--dark-surface)] px-5 text-base font-semibold text-white"
             >
+              <Icons8Icon name="mail" color="ffffff" size={18} />
               {PROPERTY.email}
             </a>
           </div>
         </div>
 
         <div className="mt-14 flex flex-wrap items-center justify-between gap-4 text-sm text-[var(--dark-muted)]">
-          <span>© 2026 Madi Giri Guest House · Maalhos, Baa Atoll, Maldives</span>
+          <span>
+            © 2026 Madi Giri Guest House · Maalhos, Baa Atoll, Maldives ·{' '}
+            <a href="https://icons8.com" target="_blank" rel="noreferrer" className="underline hover:text-white">
+              Icons by Icons8
+            </a>
+          </span>
           <div className="flex gap-6 text-white">
             <a href={PROPERTY.instagram} target="_blank" rel="noreferrer">
               Instagram @madigiri.mv

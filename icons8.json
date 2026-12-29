@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "icons": {
+    "pack": "fluent-systems-regular",
+    "sizes": [16, 18, 20, 24],
+    "color": "currentColor",
+    "items": {
+      "fish": { "id": "hiXMfjX1ikiA", "commonName": "fish" },
+      "sun": { "id": "JHsm5oZeWqae", "commonName": "sun" },
+      "airplane": { "id": "WzqhxBZzDKJO", "commonName": "airplane" },
+      "location": { "id": "c0kUjxdWTRsk", "commonName": "location" },
+      "calendar": { "id": "vwGXRtPWrZSn", "commonName": "calendar" },
+      "whatsapp": { "id": "Funux8t3F8Ig", "commonName": "whatsapp" },
+      "mail": { "id": "PedPR10iVAnY", "commonName": "mail" }
+    }
+  },
+  "tokens": {
+    "iconColor": "--ink",
+    "accent": "--accent"
+  }
+}
