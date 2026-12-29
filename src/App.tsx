@@ -89,10 +89,15 @@ export default function App() {
         className="scroll-progress"
         style={{ transform: `scaleX(${scrollProgress})` }}
       />
-      {/* SPLIT STAGE: Sticky left 46% photographic stage + right 54% calm editorial column */}
-      <div className="lg:grid lg:grid-cols-12">
-        {/* Sticky Left Photographic Stage */}
-        <aside className="relative h-[56svh] w-full overflow-hidden bg-[var(--dark)] lg:sticky lg:top-0 lg:col-span-5 lg:h-[100svh]">
+
+      {/* SOVEREIGN 100svh HERO: Mobile Full-Bleed Ocean Cinema -> Desktop 50/50 Architectural Split */}
+      <section
+        id="top"
+        aria-label="Madi Giri Guest House Maalhos hero"
+        className="relative min-h-[100svh] w-full overflow-hidden bg-[var(--dark)] lg:grid lg:grid-cols-12 lg:bg-[var(--bg)]"
+      >
+        {/* Left Photographic Stage (Full-bleed background on mobile, Left 50% sovereign stage on desktop) */}
+        <div className="absolute inset-0 overflow-hidden bg-[var(--dark)] lg:relative lg:col-span-6 lg:min-h-[100svh]">
           {STAGE_CHAPTERS.map((chap) => {
             const isCurrent = chap.id === activeChapter.id;
             return (
@@ -107,20 +112,22 @@ export default function App() {
               />
             );
           })}
+          <div aria-hidden="true" className="madi-mobile-scrim pointer-events-none absolute inset-0 lg:hidden" />
 
+          {/* Desktop interactive chapter caption & switcher pinned to bottom of left stage */}
           <div
-            className="absolute inset-x-0 bottom-0 p-5 md:p-8"
-            style={{ backgroundColor: 'rgba(17, 17, 17, 0.72)' }}
+            className="absolute inset-x-0 bottom-0 hidden p-8 lg:block"
+            style={{ backgroundColor: 'rgba(17, 17, 17, 0.76)' }}
           >
             <p className="m-0 text-sm text-white">{activeChapter.caption}</p>
-            <div className="mt-4 flex flex-wrap gap-1.5" role="group" aria-label="Switch stage photo">
+            <div className="mt-4 flex flex-wrap gap-1.5" role="group" aria-label="Switch hero photograph">
               {STAGE_CHAPTERS.map((chap) => (
                 <button
                   key={chap.id}
                   type="button"
                   onClick={() => setChapterId(chap.id)}
                   aria-pressed={chap.id === activeChapter.id}
-                  className={`whitespace-nowrap px-2.5 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
+                  className={`whitespace-nowrap px-3 py-1.5 text-sm font-semibold transition-colors ${
                     chap.id === activeChapter.id
                       ? 'bg-[var(--accent)] text-white'
                       : 'bg-white/20 text-white hover:bg-white/30'
@@ -131,27 +138,44 @@ export default function App() {
               ))}
             </div>
           </div>
-        </aside>
+        </div>
 
-        {/* Right Scrolling Editorial Column */}
-        <div className="lg:col-span-7">
-          {/* Top navigation inside reading column */}
-          <header className="sticky top-0 z-30 flex h-20 items-center justify-between gap-4 bg-[var(--bg)] px-5 md:px-12">
-            <a href="#top" className="whitespace-nowrap text-base font-semibold text-[var(--ink)]">
+        {/* Right Sovereign Editorial Hero Panel (Full-bleed foreground on mobile, Pure white 50% on desktop) */}
+        <div className="relative z-20 flex min-h-[100svh] flex-col justify-between lg:col-span-6 lg:bg-[var(--bg)]">
+          {/* Top Navigation — Always at the very top of the viewport on BOTH Mobile & Desktop */}
+          <header className="flex h-20 items-center justify-between gap-4 px-5 md:px-10 lg:px-12">
+            <a
+              href="#top"
+              className="whitespace-nowrap text-base font-semibold text-white lg:text-[var(--ink)]"
+            >
               Madi Giri · Maalhos
             </a>
 
             <nav aria-label="Primary navigation" className="hidden items-center gap-6 md:flex">
-              <a href="#planner" className="text-sm font-semibold text-[var(--muted)] hover:text-[var(--accent)]">
+              <a
+                href="#planner"
+                className="text-sm font-semibold text-white/90 hover:text-white lg:text-[var(--muted)] lg:hover:text-[var(--accent)]"
+              >
                 Direct Rates
               </a>
-              <a href="#biosphere" className="text-sm font-semibold text-[var(--muted)] hover:text-[var(--accent)]">
+              <a
+                href="#biosphere"
+                className="text-sm font-semibold text-white/90 hover:text-white lg:text-[var(--muted)] lg:hover:text-[var(--accent)]"
+              >
                 Hanifaru Bay
               </a>
-              <a href="#faq" className="text-sm font-semibold text-[var(--muted)] hover:text-[var(--accent)]">
+              <a
+                href="#faq"
+                className="text-sm font-semibold text-white/90 hover:text-white lg:text-[var(--muted)] lg:hover:text-[var(--accent)]"
+              >
                 Arrival
               </a>
-              <a href={whatsappHref} target="_blank" rel="noreferrer" className="btn-primary min-h-[42px] px-4 text-sm">
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-primary min-h-[42px] whitespace-nowrap px-4 text-sm"
+              >
                 <Icons8Icon name="calendar" color="ffffff" size={16} />
                 Book Direct
               </a>
@@ -159,7 +183,7 @@ export default function App() {
 
             <button
               type="button"
-              className="inline-flex h-11 w-11 items-center justify-center bg-[var(--surface)] text-[var(--ink)] md:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center bg-[var(--dark)]/75 text-white md:hidden"
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((o) => !o)}
@@ -171,7 +195,7 @@ export default function App() {
           {menuOpen && (
             <nav
               aria-label="Mobile navigation"
-              className="flex flex-col gap-3 bg-[var(--surface)] px-5 py-5 md:hidden"
+              className="mx-5 flex flex-col gap-3 bg-[var(--dark)] px-5 py-5 text-white md:hidden"
             >
               <a href="#planner" className="py-1 text-base font-semibold" onClick={() => setMenuOpen(false)}>
                 Direct Rates
@@ -182,60 +206,127 @@ export default function App() {
               <a href="#faq" className="py-1 text-base font-semibold" onClick={() => setMenuOpen(false)}>
                 Arrival &amp; FAQ
               </a>
-              <a href={whatsappHref} target="_blank" rel="noreferrer" className="btn-primary mt-2 w-full">
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-primary mt-2 w-full"
+                onClick={() => setMenuOpen(false)}
+              >
+                <Icons8Icon name="whatsapp" color="ffffff" size={18} />
                 WhatsApp Martin
               </a>
             </nav>
           )}
 
-          <main id="top" className="px-5 pt-8 pb-20 md:px-12 md:pt-12">
-            {/* Hero Opening */}
-            <section className="pb-16 md:pb-24" data-reveal>
-              <h1
-                className="display-face m-0 text-[var(--ink)]"
-                style={{ fontSize: 'var(--step-display)' }}
-              >
-                Madi Giri
-              </h1>
-              <p
-                className="mt-6 max-w-[38ch] text-[var(--ink)]"
-                style={{ fontSize: 'var(--step-lead)', lineHeight: 1.4 }}
-              >
-                Seven quiet rooms on Maalhos Island in Baa Atoll UNESCO Biosphere Reserve, two
-                minutes from Bikini Beach and minutes by boat from Hanifaru Bay manta rays.
-              </p>
+          {/* Hero Main Copy & Actions — Comfortably above the fold on Mobile & Sovereign on Desktop */}
+          <div className="mt-auto px-5 pt-10 pb-8 md:px-10 lg:my-auto lg:px-12 lg:py-8">
+            <h1
+              className="display-face m-0 text-white lg:text-[var(--ink)]"
+              style={{ fontSize: 'clamp(3rem, 6.2vw, 5.4rem)', lineHeight: 0.98 }}
+            >
+              Madi Giri
+            </h1>
+            <p
+              className="mt-5 max-w-[38ch] text-white/95 lg:text-[var(--ink)]"
+              style={{ fontSize: 'var(--step-lead)', lineHeight: 1.38 }}
+            >
+              Seven quiet rooms on Maalhos Island in Baa Atoll UNESCO Biosphere Reserve, two
+              minutes from Bikini Beach and minutes by boat from Hanifaru Bay manta rays.
+            </p>
 
-              <div className="mt-4">
-                <BlurText
-                  text="5.0/5 Google Maps · 9.3/10 Booking.com (9.9 Staff · 9.8 Location)"
-                  delay={18}
-                  animateBy="words"
-                  direction="bottom"
-                  effect="drift"
-                  stepDuration={0.22}
-                  className="text-sm font-semibold text-[var(--accent)]"
-                />
-              </div>
+            <div className="mt-4">
+              <BlurText
+                text="5.0/5 Google Maps · 9.3/10 Booking.com (9.9 Staff · 9.8 Location)"
+                delay={18}
+                animateBy="words"
+                direction="bottom"
+                effect="drift"
+                stepDuration={0.22}
+                className="text-sm font-semibold text-[#c9d8ff] lg:text-[var(--accent)]"
+              />
+            </div>
 
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a href="#planner" className="btn-primary">
-                  <Icons8Icon name="calendar" color="ffffff" size={18} />
-                  Estimate Direct Stay
-                </a>
-                <a
-                  href={whatsappHref}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex min-h-[50px] items-center gap-2 bg-[var(--surface)] px-5 text-base font-semibold text-[var(--ink)]"
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <a href="#planner" className="btn-primary w-full sm:w-auto">
+                <Icons8Icon name="calendar" color="ffffff" size={18} />
+                Estimate Direct Stay
+              </a>
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 bg-white px-6 text-base font-semibold text-[var(--ink)] sm:w-auto lg:bg-[var(--surface)]"
+              >
+                <Icons8Icon name="whatsapp" color="1a4be0" size={18} />
+                WhatsApp Martin
+              </a>
+            </div>
+
+            {/* Mobile live stage switcher right inside the 100svh hero */}
+            <div className="mt-6 grid grid-cols-2 gap-2 lg:hidden" role="group" aria-label="Switch island view">
+              {STAGE_CHAPTERS.map((chap) => (
+                <button
+                  key={chap.id}
+                  type="button"
+                  onClick={() => setChapterId(chap.id)}
+                  aria-pressed={chap.id === activeChapter.id}
+                  className={`whitespace-nowrap px-3 py-2 text-center text-sm font-semibold transition-colors ${
+                    chap.id === activeChapter.id
+                      ? 'bg-[var(--accent)] text-white'
+                      : 'bg-black/55 text-white'
+                  }`}
                 >
-                  <Icons8Icon name="whatsapp" color="1a4be0" size={18} />
-                  WhatsApp Martin
-                </a>
-              </div>
-            </section>
+                  {chap.label}
+                </button>
+              ))}
+            </div>
+          </div>
 
+          {/* Desktop Bottom Proof Strip anchoring the 100svh right column */}
+          <div className="hidden grid-cols-3 gap-6 bg-[var(--surface)] px-12 py-6 lg:grid">
+            <div>
+              <span className="block text-sm font-semibold text-[var(--muted)]">Google Maps</span>
+              <span className="tabular-nums mt-1 block text-xl font-bold text-[var(--ink)]">5.0 / 5</span>
+            </div>
+            <div>
+              <span className="block text-sm font-semibold text-[var(--muted)]">Staff &amp; Host</span>
+              <span className="tabular-nums mt-1 block text-xl font-bold text-[var(--ink)]">9.9 / 10</span>
+            </div>
+            <div>
+              <span className="block text-sm font-semibold text-[var(--muted)]">Bikini Beach</span>
+              <span className="tabular-nums mt-1 block text-xl font-bold text-[var(--ink)]">2 min walk</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SPLIT STAGE EDITORIAL BODY: Sticky left photographic stage + right calm column */}
+      <div className="lg:grid lg:grid-cols-12">
+        <aside className="hidden bg-[var(--dark)] lg:sticky lg:top-0 lg:col-span-5 lg:block lg:h-[100svh] lg:overflow-hidden">
+          <img
+            src="/images/veranda-palm-courtyard-fdef34.jpg"
+            alt="Palm-shaded coral veranda and guest room seating at Madi Giri Guest House on Maalhos"
+            width={1600}
+            height={1066}
+            loading="lazy"
+            className="h-full w-full object-cover"
+          />
+          <div
+            className="absolute inset-x-0 bottom-0 p-7"
+            style={{ backgroundColor: 'rgba(17, 17, 17, 0.72)' }}
+          >
+            <p className="m-0 text-sm text-white">
+              Morning House veranda on Asaree Hingun, Maalhos · Baa Atoll UNESCO Biosphere Reserve.
+            </p>
+          </div>
+        </aside>
+
+        {/* Right Scrolling Editorial Column */}
+        <div className="lg:col-span-7">
+          <main className="px-5 pt-14 pb-20 md:px-12 md:pt-20">
             {/* Section 1 — The House & Rooms */}
-            <section className="py-16 md:py-20" aria-labelledby="house-heading">
+            <section className="pb-16 md:pb-20" aria-labelledby="house-heading">
               <h2
                 id="house-heading"
                 className="display-face m-0 text-[var(--ink)]"

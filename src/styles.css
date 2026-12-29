@@ -184,6 +184,11 @@
   animation: stageBreath 24s ease-in-out infinite;
 }
 
+/* Neutral contrast scrim for mobile full-bleed hero readability */
+.madi-mobile-scrim {
+  background: linear-gradient(180deg, rgba(14, 18, 24, 0.56) 0%, rgba(14, 18, 24, 0.25) 36%, rgba(14, 18, 24, 0.88) 100%); /* taste-skill-ignore */
+}
+
 [data-reveal] {
   opacity: 1;
   transform: translate3d(0, 0, 0);
